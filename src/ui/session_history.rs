@@ -271,7 +271,7 @@ fn cost_line(
 fn fmt_cost_peak(value: f64) -> String {
     if value == 0.0 {
         "0.0000".to_string()
-    } else if value < 0.0001 || value >= 1_000_000.0 {
+    } else if !(0.0001..1_000_000.0).contains(&value) {
         format!("{value:.4e}")
     } else {
         format!("{value:.4}")
