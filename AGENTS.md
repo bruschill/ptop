@@ -4,7 +4,10 @@ Local terminal monitor for Pi processes, sessions, and `pi-subagents` runs.
 
 ## Product rules
 
-These rules are non-negotiable:
+ptop reads Pi session files that can hold secrets, and it can kill processes
+and jump terminals. These rules keep it local, private, and honest about what
+it does not know. They are product decisions. If a task conflicts with one,
+say so and ask instead of working around the rule.
 
 - Monitor Pi only. Do not add another top-level coding-agent collector, mode,
   label, quota source, or transcript view.
@@ -13,13 +16,17 @@ These rules are non-negotiable:
 - Discover live Pi processes first. Keep a process-only row when telemetry is
   missing, stale, unsupported, or ambiguous.
 - Fail closed when attaching telemetry or targeting a process. Never guess
-  ownership from a path, session ID, PID, or display label.
+  ownership from a path, session ID, PID, or display label. A wrong guess shows
+  one session's data under another or signals the wrong process.
 - Preserve unknown values as unknown. Authoritative snapshot fields use `null`
-  when unavailable, never a fabricated zero.
+  when unavailable, never a fabricated zero. A reader cannot tell a fabricated
+  zero from a measured one.
 - Do not retain or publish prompt text, assistant text, tool arguments, tool
-  results, child transcripts, or child output logs.
-- Do not add network requests to monitoring paths. Installation and explicit
-  update operations are outside the monitoring path.
+  results, child transcripts, or child output logs. They can contain secrets,
+  and TUI, text, and JSON output all leave the collector.
+- Do not add network requests to monitoring paths. The README promises that
+  monitoring makes none. Installation and explicit update operations are
+  outside the monitoring path.
 - Keep `--demo` collector-free.
 
 ## Language and compatibility
